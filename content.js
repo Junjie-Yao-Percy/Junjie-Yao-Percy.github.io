@@ -51,7 +51,7 @@ window.SITE_CONTENT = {
     ],
     currentlyHtml: 'Research intern at <span class="org">Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ)</span> on vLLM-Ascend adaptation, and at <span class="org">Shenzhen Loop Area Institute</span> on embodied-AI simulation for road maintenance.',
     stats: [
-      { value: 5, label: 'Publications' },
+      { value: 6, label: 'Publications' },
       { value: 2, label: 'Internships' },
       { value: 4, label: 'Patents' },
       { value: 4, label: 'Awards' }
@@ -100,6 +100,29 @@ window.SITE_CONTENT = {
         vol: '68',
         pages: '103610',
         doi: '10.1016/j.aei.2025.103610',
+        type: 'article',
+        publisher: 'Elsevier BV'
+      }
+    },
+    {
+      id: 'litecracknas-2026',
+      title: 'LiteCrackNAS: A lightweight neural architecture search framework with a diversity-aware strategy for pavement crack segmentation',
+      authorsHtml: 'Wang M., Li S., <b>Yao J.</b>, Zhu G., Zhuang J., Fan Z., Zhang W.',
+      venue: 'Computer-Aided Civil and Infrastructure Engineering · 2026, 52: 100265 · DOI: 10.1016/j.cacaie.2026.100265',
+      summary: 'LiteCrackNAS uses a diversity-aware search strategy to filter out similar candidate architectures before training. The resulting lightweight network, LiteCrackNet, was evaluated on four public pavement crack segmentation datasets and deployed on an NVIDIA Jetson Orin NX with TensorRT FP16.',
+      readUrl: 'https://doi.org/10.1016/j.cacaie.2026.100265',
+      coverUrl: 'papers/covers/litecracknas-2026-1.png',
+      coverAlt: 'First-page thumbnail of LiteCrackNAS by Wang et al. (2026), licensed under CC BY 4.0',
+      tag: { label: 'Published', className: 'venue' },
+      coverBadge: { label: 'Open Access', className: 'pub-cover-badge-venue' },
+      citation: {
+        title: 'LiteCrackNAS: A lightweight neural architecture search framework with a diversity-aware strategy for pavement crack segmentation',
+        authors: 'Wang, M., Li, S., Yao, J., Zhu, G., Zhuang, J., Fan, Z., & Zhang, W.',
+        venue: 'Computer-Aided Civil and Infrastructure Engineering',
+        year: 2026,
+        vol: '52',
+        pages: '100265',
+        doi: '10.1016/j.cacaie.2026.100265',
         type: 'article',
         publisher: 'Elsevier BV'
       }
@@ -199,12 +222,6 @@ window.SITE_CONTENT = {
   ],
 
   worksInProgress: [
-    {
-      status: 'Under Review',
-      authorsHtml: 'Wang M., Chen R., <b>Yao J.</b>, Zhuang J., Fan Z., Zhu G.',
-      title: 'LiteCrackNAS: A Lightweight Neural Architecture Search Framework with a Diversity-Aware Strategy for Pavement Crack Detection',
-      venue: 'Computer-Aided Civil and Infrastructure Engineering'
-    },
     {
       status: 'To Submit',
       authorsHtml: '<b>Yao J.</b>, Zhu G., Zhuang J., et al.',

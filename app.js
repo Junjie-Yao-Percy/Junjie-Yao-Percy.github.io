@@ -294,10 +294,10 @@ function renderPublications() {
   const published = SITE.publications.map((publication, index) => `
     <article class="pub-card glass reveal" data-pub="${escapeHtml(publication.id)}">
       <span class="pub-index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
-      <a class="pub-cover" href="${escapeHtml(publication.pdfUrl)}" target="_blank" rel="noopener" aria-label="Open PDF">
+      <a class="pub-cover" href="${escapeHtml(publication.pdfUrl || publication.readUrl)}" target="_blank" rel="noopener" aria-label="${publication.pdfUrl ? 'Open PDF' : 'Read paper'}">
         <img class="pub-cover-img" src="${escapeHtml(publication.coverUrl)}" alt="${escapeHtml(publication.coverAlt)}" loading="lazy" />
         <span class="pub-cover-badge ${escapeHtml(publication.coverBadge.className)}">${escapeHtml(publication.coverBadge.label)}</span>
-        <div class="pub-cover-overlay">📄 Open PDF</div>
+        <div class="pub-cover-overlay">${publication.pdfUrl ? '📄 Open PDF' : '↗ Read paper'}</div>
       </a>
       <div class="pub-body">
         <div class="pub-meta">
@@ -308,7 +308,7 @@ function renderPublications() {
         </div>
         <p class="pub-summary">${escapeHtml(publication.summary)}</p>
         <div class="pub-actions">
-          <a class="btn-pub" href="${escapeHtml(publication.pdfUrl)}" target="_blank" rel="noopener">📄 PDF</a>
+          ${publication.pdfUrl ? `<a class="btn-pub" href="${escapeHtml(publication.pdfUrl)}" target="_blank" rel="noopener">📄 PDF</a>` : ''}
           <button class="btn-pub" data-cite="${escapeHtml(publication.id)}">📋 Cite</button>
           <a class="btn-pub" href="${escapeHtml(publication.readUrl)}" target="_blank" rel="noopener">↗ Read</a>
         </div>
