@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 390" fill="none" stroke="#202636" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.25" fill="#88a4e8" stroke="none"/></pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M1 0V5" stroke-width="1.4"/></pattern>
+    <radialGradient id="fade"><stop offset=".55" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="mist"><ellipse cx="278" cy="199" rx="281" ry="194" fill="url(#fade)" stroke="none"/></mask>
+    <filter id="pen" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".072" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.45" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <path id="star" fill="#ffbd48" stroke-width="2.3" d="M0-13Q1-2 10 0Q1 1 0 13Q-2 2-10 0Q-2-2 0-13Z"/>
+  </defs>
+  <path fill="url(#grid)" mask="url(#mist)" stroke="none" d="M0 0H560V390H0Z"/>
+  <g filter="url(#pen)">
+    <!-- Paper plane and the sketched flight path -->
+    <path stroke="#3461d6" stroke-width="2.2" stroke-dasharray="6 7" d="M354 160C443 171 468 110 440 113C416 116 435 156 468 111"/>
+    <g stroke="#234db8" stroke-width="2.8"><path fill="#b3d0ff" d="M414 83L518 42 476 112 457 90Z"/><path fill="#4879ed" d="M447 86L518 42 457 90 446 107Z"/><path d="M446 107L463 96"/></g>
+    <use href="#star" x="155" y="65"/><use href="#star" x="408" y="198"/><use href="#star" transform="translate(81 217) scale(.7)"/>
+    <path d="M188 110l-13-9m10 21-16-3m24-19-7-12M383 64l10-13m-4 23 14-7" stroke="#3967db" stroke-width="3.7"/>
+    <!-- Small neural graph -->
+    <g transform="translate(58 100) rotate(-10 38 32)" stroke="#365aba" stroke-width="2.1">
+      <path d="M0 15L41 0 82 32 41 67 0 15 41 33 0 52 41 67M0 52L41 0M41 33L82 32"/>
+      <g fill="#eef4ff"><circle cx="0" cy="15" r="7"/><circle cx="0" cy="52" r="7"/><circle cx="41" cy="0" r="7"/><circle cx="41" cy="67" r="7"/></g>
+      <g fill="#6896ff"><circle cx="41" cy="33" r="7"/><circle cx="82" cy="32" r="8"/></g>
+    </g>
+    <!-- Desk, shirt and collar -->
+    <path d="M24 352Q202 349 534 352M66 362l88 1m222-1 105-1m-323 12 137-1" stroke-width="2.5"/>
+    <path d="M197 347l5-79q6-42 53-53l55-2q54 7 67 58l14 53q2 20-23 23Z" fill="#709ffd" stroke-width="4.6"/>
+    <path d="M357 270q14 40-14 46l-36 10 11 16 58-1 11-12-13-38Z" fill="#477aea" stroke="none"/>
+    <path d="M267 218l13 29 34-30-10-26-39 3Z" fill="#ffc69b"/>
+    <path d="M250 209l-11 18 13 29 25-14-24-32M277 242l21 19 26-33-11-19Z" fill="#96bcff"/>
+    <path d="M278 244l-4 64m71-43-3 36 13-4m-13 4-12-6m-15-19h18" stroke-width="2.5"/>
+    <circle cx="284" cy="274" r="2.8" fill="white" stroke-width="1.8"/>
+    <!-- Portrait -->
+    <g transform="rotate(-5 278 143)" stroke-width="4.5">
+      <path d="M191 141Q177 37 267 30C338 23 376 69 365 150L331 174 205 176Z" fill="#262a33"/>
+      <path d="M222 57q25-22 68-17m-35-6-7-12m20 10 5-16" stroke-width="3.2"/>
+      <path fill="#ffd7b5" d="M194 137C164 115 169 177 201 174C210 204 231 220 274 221C322 223 342 207 355 177C383 181 395 118 361 138L352 141Q351 82 333 77Q318 69 277 70Q228 68 211 80Q197 90 199 141Z"/>
+      <path d="M185 148q6 2 7 11m179-10q-7 0-8 10" stroke="#dd8960" stroke-width="3"/>
+      <path d="M334 83q10 33 6 75-8 57-79 60 76 6 90-54l1-21q-2-44-18-60" fill="#f8bb8c" stroke="none"/>
+      <path d="M217 118q11-7 24-1m47 0q13-6 25 2" stroke-width="5.4"/>
+      <path d="M216 147q10-17 23-1m51 0q12-15 24 2" stroke-width="7.5"/>
+      <g fill="#ff9a76" stroke="none"><ellipse cx="218" cy="166" rx="15" ry="10"/><ellipse cx="316" cy="167" rx="16" ry="10"/></g>
+      <path d="M213 164l-2 4m10-4-2 4m94-3-2 4m10-4-2 4m-58-18-2 5 4 1" stroke="#ca7047" stroke-width="2.2"/>
+      <path fill="#362630" d="M244 172q20 2 42 0c-1 36-39 35-42 0Z" stroke-width="3.5"/>
+      <path fill="#ff8874" d="M250 188q13-11 29 1-14 17-29-1Z" stroke-width="1.8"/>
+    </g>
+    <!-- Mug, books, plant -->
+    <g stroke-width="3.3">
+      <path d="M79 300c-35-15-36 31 3 27" stroke-width="5"/><path d="M71 291q18-3 50 0l-4 45q-2 8-20 7-20 1-21-7Z" fill="#ffb54d"/>
+      <path d="M88 277c-15-13 10-15-2-30m17 27c-9-10 8-14 0-25" stroke-width="2.7"/>
+      <path d="M312 345l-6-13q-4-14 10-17c2-12 9-9 15-7 6-4 24 2 24 12l-7 23Z" fill="#ffd3ac"/>
+      <path d="M317 316l-2 11m16-18-3 14" stroke-width="2.5"/>
+      <path d="M342 307q18 15 10 38l16-1q6-25-12-42Z" fill="#9ebfff"/>
+      <path d="M405 349l-1-19h108q-6 11 0 19Z" fill="#fff8e8"/><path d="M512 349H407q-10-9 0-20h106" stroke="#30519d" stroke-width="5"/>
+      <path d="M424 327q4-9 0-16h90q11 8 0 16Z" fill="#fff6db"/><path d="M423 327h92q12-9 0-17h-92" stroke-width="4.6"/>
+      <path d="M433 319h62m-62 21h69" stroke-width="1.2"/>
+      <path d="M462 266q-40-8-43-41 38-2 43 41Zm1-7q-23-42 3-64 21 22-3 64Zm2 6q9-44 45-36-3 31-45 36Z" fill="#80b5a1"/>
+      <path d="M436 239l25 28m2-48v53m2-6 28-24" stroke-width="2.3"/>
+      <path d="M436 267h55l-8 41h-39Z" fill="#fff5df"/><path d="M436 274h54l2-10h-58Z" fill="#fffdf7"/><path d="M443 276h42l-1 5h-28l-3 25h-7Z" fill="url(#hatch)" stroke="none"/>
+    </g>
+    <!-- Laptop -->
+    <path d="M156 338l-34-99q-4-10 7-10h153q9 0 12 9l31 100Z" fill="#8495b9"/>
+    <path d="M149 338l-33-98q-4-10 7-10h151q10 0 12 9l32 99Z" fill="#e3e9f2" stroke-width="4"/>
+    <path d="M124 235h147l-120 88Z" fill="#f5f8ff" stroke="none"/>
+    <path d="M149 337h204q5 13-12 13H162q-14 0-13-13Z" fill="#bac7dd"/>
+    <path d="M199 275l-10 9 16 9m23-18 16 9-10 9m-14-23 -8 28" stroke="#315ed3" stroke-width="5.7"/>
+    <path d="M277 314l5 12m2-12 5 12m2-12 5 12" stroke-width="2"/>
+  </g>
+</svg>

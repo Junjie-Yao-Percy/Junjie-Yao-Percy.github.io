@@ -10,52 +10,23 @@
  */
 
 window.SITE_CONTENT = {
-  meta: {
-    title: 'Yao Junjie · 姚俊杰 — Personal Site',
-    brand: '~/yao-junjie'
-  },
-
   navigation: [
     { label: 'About', href: '#about' },
-    { label: 'Experience', href: '#experience' },
     { label: 'Publications', href: '#publications' },
+    { label: 'Experience', href: '#experience' },
     { label: 'Awards', href: '#awards' },
     { label: 'Highlights', href: '#highlights' },
     { label: 'Contact', href: '#contact' }
   ],
 
   hero: {
-    greeting: '// hmm...',
-    nameZh: '我是姚俊杰',
-    nameEn: "I'm Yao Junjie",
-    degree: 'M.S. in Computer Science',
-    school: '@ UESTC',
-    summary: 'Researching neural architecture search, edge AI, and embodied AI.',
-    scholarUrl: 'https://scholar.google.com/citations?hl=zh-CN&user=N9Y21zgAAAAJ'
-  },
-
-  about: {
-    status: 'Open to research collaboration · 2026',
     nameZh: '姚俊杰',
     nameEn: 'Yao Junjie',
-    taglineHtml: 'First-year M.S. at <em>UESTC</em>. I work on making deep learning <em>efficient</em> enough to run on UAVs, edge boxes, and robots — not just on a benchmark leaderboard.',
-    featuredPublicationId: 'aei-2025',
-    featuredAuthorsHtml: 'Zhu G., Shen S.-L., <b>Yao J.</b>, Wang M., Zhuang J., Fan Z.',
-    featuredVenue: 'Adv. Eng. Informatics · 2025, 68: 103610 · DOI: 10.1016/j.aei.2025.103610',
-    featuredSummary: 'A DPSO-based NAS method that searches lightweight detection networks — significantly smaller and faster than hand-designed baselines, ready for embedded deployment on road-inspection rigs.',
-    focus: [
-      'Computer Vision',
-      'Neural Architecture Search',
-      'Edge AI',
-      'Embodied AI'
-    ],
-    currentlyHtml: 'Research intern at <span class="org">Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ)</span> on vLLM-Ascend adaptation, and at <span class="org">Shenzhen Loop Area Institute</span> on embodied-AI simulation for road maintenance.',
-    stats: [
-      { value: 6, label: 'Publications' },
-      { value: 2, label: 'Internships' },
-      { value: 4, label: 'Patents' },
-      { value: 4, label: 'Awards' }
-    ]
+    status: 'Open to research collaboration',
+    degree: 'M.S. student in Computer Science',
+    school: 'UESTC',
+    schoolName: 'University of Electronic Science and Technology of China',
+    summary: 'I use neural architecture search to build lightweight vision models for road inspection on edge devices. I also work on efficient LLM inference on Ascend NPUs.'
   },
 
   experience: [
@@ -82,6 +53,7 @@ window.SITE_CONTENT = {
   publications: [
     {
       id: 'aei-2025',
+      illustration: 'assets/art/aei-2025.svg',
       title: 'Automatic lightweight networks for real-time road crack detection with DPSO',
       authorsHtml: 'Zhu G., Shen S.-L., <b>Yao J.</b>, Wang M., Zhuang J., Fan Z.',
       venue: 'Adv. Eng. Informatics · 2025, 68: 103610 · DOI: 10.1016/j.aei.2025.103610',
@@ -106,6 +78,7 @@ window.SITE_CONTENT = {
     },
     {
       id: 'litecracknas-2026',
+      illustration: 'assets/art/litecracknas-2026.svg',
       title: 'LiteCrackNAS: A lightweight neural architecture search framework with a diversity-aware strategy for pavement crack segmentation',
       authorsHtml: 'Wang M., Li S., <b>Yao J.</b>, Zhu G., Zhuang J., Fan Z., Zhang W.',
       venue: 'Computer-Aided Civil and Infrastructure Engineering · 2026, 52: 100265 · DOI: 10.1016/j.cacaie.2026.100265',
@@ -129,6 +102,7 @@ window.SITE_CONTENT = {
     },
     {
       id: 'cec-2025',
+      illustration: 'assets/art/cec-2025.svg',
       title: 'U-Shaped Network Based on Particle Swarm Optimization for Retinal Vessel Segmentation',
       authorsHtml: '<b>Yao J.</b>, Zhu G., Zhuang J., Hao Z., Li W., Fan Z.',
       venue: 'IEEE CEC 2025 · pp. 1–8 · DOI: 10.1109/CEC65147.2025.11043060',
@@ -152,6 +126,7 @@ window.SITE_CONTENT = {
     },
     {
       id: 'isoirs-2026',
+      illustration: 'assets/art/isoirs-2026.svg',
       title: 'Domain-Generalized Road Crack Segmentation Via Causal-Inspired Channel Attention',
       authorsHtml: 'Yin Y., Zhu G., <b>Yao J.</b>, Li Z., Zhuang J., Fan Z.',
       venue: 'ISoIRS 2026 · IEEE · pp. 1–6 · DOI: 10.1109/ISOIRS70157.2026.11545303',
@@ -175,6 +150,7 @@ window.SITE_CONTENT = {
     },
     {
       id: 'mind-2025',
+      illustration: 'assets/art/mind-2025.svg',
       title: 'A Causality-Guided Adaptive Dual-Population Evolutionary Algorithm for Constrained Multi-Objective Optimization',
       authorsHtml: 'Huang J., Wang Z., Li W., Hu J., Xu B., Huang S., <b>Yao J.</b>, Li Y., Fan Z.',
       venue: 'MIND 2025 · IEEE · pp. 217–222 · DOI: 10.1109/MIND67540.2025.11351801',
@@ -198,6 +174,7 @@ window.SITE_CONTENT = {
     },
     {
       id: 'cac-2025',
+      illustration: 'assets/art/cac-2025.svg',
       title: 'Design and Implementation of a Mobile Robot System for Road Crack Detection',
       authorsHtml: 'Du Y., Zhu G., Yin Y., Zeng X., <b>Yao J.</b>, Fan Z.',
       venue: 'CAC 2025 · IEEE · pp. 5665–5670 · DOI: 10.1109/CAC67268.2025.11487324',
@@ -232,22 +209,18 @@ window.SITE_CONTENT = {
 
   awards: [
     {
-      emoji: '🏆',
       textHtml: '<b>National First Prize</b> — 25th / 26th / 27th China Robotics & AI Competition',
       detail: '3 consecutive years · 2023 — 2025'
     },
     {
-      emoji: '🥇',
       textHtml: '<b>National First Prize</b> — 6th SFLEP National Cross-Cultural English Capability Competition',
       detail: '2023'
     },
     {
-      emoji: '🏅',
       textHtml: 'National Third Prize — 2023 China Mechanical Engineering Innovation Competition (Digital Design of Mechanical Products)',
       detail: '2023'
     },
     {
-      emoji: '🚀',
       textHtml: '<b>Southwest Region Champion</b> — 2026 National IC Innovation & Entrepreneurship Competition · Sophgo Cup',
       detail: '2026'
     }
@@ -261,17 +234,15 @@ window.SITE_CONTENT = {
   ],
 
   highlight: {
-    title: '📹 6th SFLEP National Cross-Cultural English Competition · 2023',
-    description: 'Footage from the national finals and official recognition by the SFLEP organizing committee and Shantou University. See related coverage below for context.',
+    title: '6th SFLEP National Cross-Cultural English Competition · 2023',
+    description: 'Watch the national finals and read the coverage from SFLEP and Shantou University.',
     links: [
       {
-        icon: '🌐',
         label: 'SFLEP Official',
         url: 'https://ict.sflep.com/index.php?m=content&c=index&a=show&catid=142&id=26',
         title: 'SFLEP official page'
       },
       {
-        icon: '🎓',
         label: 'STU News',
         url: 'https://www.stu.edu.cn/info/1085/10390.htm',
         title: 'Shantou University news'
@@ -282,8 +253,8 @@ window.SITE_CONTENT = {
   },
 
   contact: {
-    headlineHtml: "Let's <span class=\"hl-green\">connect</span>.",
-    subline: "Open to research collaboration, internships, and project discussions. Don't be a stranger.",
+    headline: "Let’s connect.",
+    subline: 'Get in touch about research collaborations, internships or project ideas.',
     email: 'junjie_yao0209@163.com',
     scholarUrl: 'https://scholar.google.com/citations?user=N9Y21zgAAAAJ',
     githubUrl: 'https://github.com/Junjie-Yao-Percy',
@@ -291,7 +262,6 @@ window.SITE_CONTENT = {
   },
 
   footer: {
-    primaryHtml: 'Built with <span class="heart">♥</span> by Yao Junjie · Last updated July 2026',
     legal: '© 2026 姚俊杰 · All rights reserved.'
   }
 };

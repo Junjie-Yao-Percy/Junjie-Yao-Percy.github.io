@@ -6,18 +6,21 @@ The resume content and visual design are now separated.
 
 Edit **`content.js`** only for normal content changes:
 
-- `hero` — name, degree, school, research summary, Scholar link
-- `about` — introduction, focus areas, current work, statistics
+- `hero` — name, degree, school, research summary, collaboration status
 - `experience` — internship and work experience entries
 - `publications` — published papers and their citation metadata
 - `worksInProgress` — under-review and planned submissions
 - `awards` / `patents` — honors and patent applications
 - `highlight` — award evidence links and video paths
-- `contact` / `footer` — email, profile links, location, update time
+- `contact` / `footer` — email, profile links, location, copyright
 
 Each list item is an independent JavaScript object. To add a new entry, copy a nearby object, update its values, and keep the surrounding commas and brackets intact.
 
 Publication display data and citation data live in the same publication object, so a paper no longer needs to be updated in two unrelated parts of the website.
+
+The order in `publications` determines the default display order. The type filter reads `citation.type` (`article` or `inproceedings`). The count is computed from the visible records; do not count drafts. Use a unique `id` on every paper. Keep the existing author format (`Surname, Initials., Surname, Initials., & Surname, Initials.`) for the citation exporter. Check exported names against the official metadata.
+
+`illustration` is optional decorative cover art, not an experimental figure. Omit it to fall back to `coverUrl` and `coverAlt`. Omit `pdfUrl` for papers with only a publisher page. The portrait and illustrations are editable files in `assets/art/`. Fonts and icons are self-hosted, with license files in `assets/fonts/` and `assets/`.
 
 ## GitHub contribution calendar
 
