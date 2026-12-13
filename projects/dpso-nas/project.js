@@ -21,20 +21,31 @@ copy.onclick = async () => {
   reset = setTimeout(() => label.textContent = 'Copy BibTeX', 2200);
 };
 
-const video = document.querySelector('video');
-const watch = document.querySelector('#watch');
+const videos = document.querySelectorAll('.player video');
+for (const clip of videos) {
+  const watch = clip.parentElement.querySelector('.watch');
+  watch.hidden = false;
+  clip.controls = false;
+  watch.onclick = () => {
+    clip.controls = true;
+    watch.hidden = true;
+    clip.play().catch(() => { /* Native controls allow retry. */ });
+  };
+  clip.onplay = () => {
+    watch.hidden = true;
+    clip.controls = true;
+    for (const other of videos) if (other !== clip) other.pause();
+  };
+}
+
+const video = document.querySelector('.demo video');
 const chapters = [...document.querySelectorAll('[data-start]')];
 const languages = document.querySelectorAll('[data-lang]');
 document.querySelector('.toolbar').hidden = false;
-watch.hidden = false;
-video.controls = false;
 function playAt(time) {
-  watch.hidden = true;
-  video.controls = true;
   video.currentTime = time;
   video.play().catch(() => { /* Native controls remain available for retry. */ });
 }
-watch.onclick = () => playAt(0);
 chapters.forEach(button => button.onclick = () => playAt(+button.dataset.start));
 video.ontimeupdate = () => {
   const active = chapters.findLast(button => video.currentTime >= +button.dataset.start);
@@ -52,7 +63,7 @@ languages.forEach(button => button.onclick = () => {
   video.src = `search-${lang}.mp4`;
   video.setAttribute('aria-label', `DPSO architecture search, silent animation with ${lang === 'zh' ? 'Chinese' : 'English'} text`);
   if (playing) playAt(time);
-  else if (watch.hidden) {
+  else if (video.controls) {
     video.load();
     video.currentTime = time;
   }

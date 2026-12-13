@@ -1,7 +1,7 @@
 :root { scroll-padding-top:28px }
 body { background:radial-gradient(ellipse 800px 490px at 50% 0,var(--wash),transparent),var(--paper) }
 .mast,main,footer { width:min(91%,924px);margin:auto }
-.mast,.mast a,.resources,.resources a,#watch,.toolbar,.chapters,.languages,#copy { display:flex;align-items:center }
+.mast,.mast a,.resources,.resources a,.watch,.toolbar,.chapters,.languages,#copy { display:flex;align-items:center }
 .mast { justify-content:space-between;height:68px;color:var(--text);font-size:15px;font-weight:550 }
 .mast a,#copy,.resources a { gap:7px;min-height:42px }
 .intro { text-align:center;padding:16px 0 36px }
@@ -17,11 +17,11 @@ h1 { font-size:clamp(46px,7vw,80px);font-weight:620;margin:8px 0;color:var(--ink
 .resources .button { padding:0 18px }
 .player { position:relative;overflow:hidden;border-radius:18px;background:#11203b;box-shadow:0 10px 36px #14234812 }
 video { display:block;width:100%;height:auto;aspect-ratio:16/9 }
-#watch { position:absolute;inset:0;width:100%;align-items:flex-start;padding:3.4% 4%;background:linear-gradient(#0a1b39cc,transparent 34%);color:white;gap:.65em;font-size:clamp(16px,2.6vw,25px);letter-spacing:-.025em;font-weight:600;line-height:1.7 }
-#watch .icon { width:1.7em;height:1.7em;border-radius:50%;background:white;color:#172c4d;padding:.43em;transition:transform .25s }
-#watch:hover .icon { transform:scale(1.08) }
-#watch span { margin-left:auto;font-weight:500;font-size:.8em;line-height:2.12;font-variant-numeric:tabular-nums }
-#watch:focus-visible,video:focus-visible { outline-offset:-5px }
+.player .watch { position:absolute;inset:0;width:100%;align-items:flex-start;padding:3.4% 4%;background:linear-gradient(#0a1b39e6,transparent 38%);color:white;gap:.65em;font-size:clamp(16px,2.6vw,25px);letter-spacing:-.025em;font-weight:600;line-height:1.7 }
+.watch .icon { width:1.7em;height:1.7em;border-radius:50%;background:white;color:#172c4d;padding:.43em;transition:transform .25s }
+.watch:hover .icon { transform:scale(1.08) }
+.watch span { margin-left:auto;font-weight:500;font-size:.8em;line-height:2.12;font-variant-numeric:tabular-nums }
+.watch:focus-visible,video:focus-visible { outline-offset:-5px }
 .toolbar { margin:16px 0;gap:34px }
 .chapters { flex:1;justify-content:space-between;gap:12px }
 .chapters button { text-align:left;font-weight:550;font-size:15px;min-height:44px }
@@ -57,7 +57,7 @@ footer a:first-child { margin:0 }
   h1 { font-size:13vw;margin:10px 0 }
   .title { font-size:clamp(18px,5.2vw,22px) }
   .byline { font-size:14px;margin:15px auto;max-width:360px }
-  .resources { gap:4vw }
+  .resources { display:grid;grid-template-columns:auto auto;gap:4px 6vw;justify-items:center }
   .resources a { gap:4px }
   .resources .button { padding-inline:12px }
   .player { border-radius:11px }

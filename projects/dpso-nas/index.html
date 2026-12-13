@@ -13,7 +13,7 @@
     try { if (localStorage.getItem('lab-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
   </script>
   <link rel="stylesheet" href="../../styles.css?v=dpso1">
-  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="project.css?v=uav1">
 </head>
 <body>
   <header class="mast">
@@ -31,6 +31,7 @@
       <p class="byline"><span>Guijie Zhu</span>, <span>Shui-Long Shen</span>, <a href="../../">Junjie Yao</a>, <span>Meihua Wang</span>, <span>Jiafan Zhuang</span>, <span>Zhun Fan</span></p>
       <div class="resources">
         <a class="button" href="../../papers/aei-2025-dpso.pdf" download><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#arrow-down"/></svg>Download PDF</a>
+        <a href="#uav-demo"><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#play"/></svg>UAV demo</a>
         <a href="https://doi.org/10.1016/j.aei.2025.103610" target="_blank" rel="noopener">Publisher <svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#arrow-up-right"/></svg></a>
         <a href="#citation"><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#quote"/></svg>BibTeX</a>
       </div>
@@ -38,7 +39,7 @@
     <figure class="demo">
       <div class="player">
         <video controls playsinline preload="none" width="1280" height="720" poster="poster.webp" src="search-en.mp4" aria-label="DPSO architecture search, silent animation with English text" aria-describedby="note method"></video>
-        <button id="watch" hidden><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#play"/></svg>Watch the search <span>1:34</span></button>
+        <button class="watch" hidden><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#play"/></svg>Watch the search <span>1:34</span></button>
       </div>
       <div class="toolbar" hidden>
         <div class="chapters" role="group" aria-label="Jump to video chapter">
@@ -66,9 +67,18 @@
         <figcaption>Fig. 1 · The swarm shares architecture codes, not trained weights.</figcaption>
       </figure>
     </section>
-    <section aria-labelledby="results">
+    <section id="uav-demo" aria-labelledby="results">
       <h2 id="results">From search to flight</h2>
       <p>The search produced AutoCrackNet, a network with 0.043 million parameters. It achieved an F1 score of 92.22% on CrackForest. On the UAV’s Jetson Xavier NX, model inference ran at 29 frames per second with 640 × 480 inputs.</p>
+      <figure>
+        <div class="player">
+          <video controls playsinline preload="none" width="1280" height="720" poster="uav.webp" src="uav.mp4" aria-label="UAV road crack detection in the field" aria-describedby="flight-note">
+            <track kind="subtitles" src="uav-en.vtt" srclang="en" label="English" default>
+          </video>
+          <button class="watch" hidden><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#play"/></svg>Watch the flight <span>1:18</span></button>
+        </div>
+        <figcaption id="flight-note">The UAV surveys the road at heights of 1, 2.5 and 4 metres. Below the flight footage, the three panels show the camera feed, the predicted crack mask and the frame rate. Parts of the video play at 2× or 4× speed.</figcaption>
+      </figure>
       <figure>
         <img loading="lazy" width="1008" height="252" src="field.webp" alt="A branching road crack in a drone image, the yellow predicted mask on black, and the mask overlaid on the original road surface.">
         <div class="labels" aria-hidden="true"><span>UAV image</span><span>Prediction</span><span>Overlay</span></div>
@@ -86,6 +96,6 @@
   <footer><a href="../../#publications"><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#arrow-left"/></svg> All publications</a><a href="../../">Junjie Yao</a></footer>
   <script src="../../content.js?v=dpso1"></script>
   <script src="../../publication.js?v=dpso1"></script>
-  <script src="project.js"></script>
+  <script src="project.js?v=uav1"></script>
 </body>
 </html>
