@@ -145,17 +145,28 @@ function renderAbout() {
   </section>`;
 }
 
+function renderPaperMedia(p) {
+  const figure = p.framework || { src: p.coverUrl, caption: p.coverAlt };
+  if (p.videoUrl) {
+    return `<video class="paper-media" controls playsinline muted preload="none" aria-label="Demo: ${escapeHtml(p.title)}"
+      poster="${escapeHtml(p.posterUrl || figure.src)}" src="${escapeHtml(p.videoUrl)}"></video>`;
+  }
+  return `<button class="paper-media" aria-haspopup="dialog" aria-label="Enlarge: ${escapeHtml(figure.caption)}">
+    <img loading="lazy" src="${escapeHtml(figure.src)}" alt="${escapeHtml(figure.caption)}"/>
+    <span>${icon('expand')}</span>
+  </button>`;
+}
+
 function renderPaper(p) {
   const id = escapeHtml(p.id);
   const c = p.citation;
   const venue = c.type === 'article' ? c.venue : p.venue.split(' · ')[0].replace(/ \d{4}$/, '');
-  const cover = `<img src="${escapeHtml(p.thumbnail || p.coverUrl)}" alt="${escapeHtml(p.coverAlt)}" width="800" height="1067" loading="lazy"/>`;
   return `<article class="paper" data-pub="${id}" data-kind="${escapeHtml(c.type)}">
-    <a href="${escapeHtml(p.pdfUrl || p.readUrl)}" class="cover" target="_blank" rel="noopener" aria-label="${p.pdfUrl ? 'Open PDF' : 'Read paper'}: ${escapeHtml(p.title)}">${cover}<span>${icon('arrow-up-right')}</span></a>
+    ${renderPaperMedia(p)}
     <div class="paper-body">
-      <div class="venue">${escapeHtml(venue)} <span>·</span> ${c.year}</div>
       <h3>${external(p.readUrl, escapeHtml(p.title))}</h3>
-      <p class="authors">${p.authorsHtml}</p>
+      <p class="authors">${p.authorsHtml.split(', ').map(name => `<span>${name}</span>`).join(', ')}</p>
+      <p class="venue">${escapeHtml(venue)} ${c.year}${p.coverBadge?.label === 'Open Access' ? ' <span>Open Access</span>' : ''}</p>
       <div class="actions">
         ${external(p.readUrl, icon('arrow-up-right') + 'Paper')}
         ${p.pdfUrl ? external(p.pdfUrl, icon('file-text') + 'PDF') : ''}
@@ -173,19 +184,23 @@ function renderPaper(p) {
 
 function renderPublications() {
   return `<section id="publications">
-    <div class="heading"><h2>Publications<sup aria-live="polite">${SITE.publications.length}</sup></h2>
-      <div class="tools"><div class="filters" role="group" aria-label="Filter publications">
-        <button data-filter="all" aria-pressed="true">All</button>
-        <button data-filter="article" aria-pressed="false">Journals</button>
-        <button data-filter="inproceedings" aria-pressed="false">Conferences</button>
-      </div><div class="view" role="group" aria-label="Publication layout">
-        <button data-layout="grid" aria-label="Grid view" aria-pressed="true">${icon('layout-grid')}</button>
-        <button data-layout="list" aria-label="List view" aria-pressed="false">${icon('list')}</button>
-      </div></div>
+    <h2>Publications<sup aria-live="polite">${SITE.publications.length}</sup></h2>
+    <div class="library">
+      <div class="tools">
+        <div class="filters" role="group" aria-label="Filter publications">
+          <button data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="article" aria-pressed="false">Journals</button>
+          <button data-filter="inproceedings" aria-pressed="false">Conferences</button>
+        </div>
+        <div class="view" role="group" aria-label="Publication layout">
+          <button data-layout="list" aria-label="List view" aria-pressed="true">${icon('list')}</button>
+          <button data-layout="grid" aria-label="Grid view" aria-pressed="false">${icon('layout-grid')}</button>
+        </div>
+      </div>
+      <div class="papers">${SITE.publications.map(renderPaper).join('')}</div>
+      ${SITE.worksInProgress.length ? `<aside class="draft"><h3>Work in progress</h3>
+        ${SITE.worksInProgress.map(p => `<p>${escapeHtml(p.title)}</p><small>${p.authorsHtml} · ${escapeHtml(p.status)} · ${escapeHtml(p.venue)}</small>`).join('')}</aside>` : ''}
     </div>
-    <div class="library">${SITE.publications.map(renderPaper).join('')}</div>
-    ${SITE.worksInProgress.length ? `<aside class="draft"><h3>Work in progress</h3>
-      ${SITE.worksInProgress.map(p => `<p>${escapeHtml(p.title)}</p><small>${p.authorsHtml} · ${escapeHtml(p.status)} · ${escapeHtml(p.venue)}</small>`).join('')}</aside>` : ''}
   </section>`;
 }
 
@@ -249,7 +264,14 @@ function renderDialog() {
 
 document.getElementById('site-root').innerHTML = `${renderHeader()}
   <main>${renderAbout()}<div class="wrap">${renderPublications()}${renderExperience()}${renderAwards()}${renderContact()}</div></main>
-  ${renderDialog()}<div role="status" class="toast"></div>`;
+  ${renderDialog()}
+  <dialog id="figure-modal" aria-labelledby="figure-title">
+    <div class="heading"><h2 id="figure-title"></h2><button aria-label="Close">${icon('x')}</button></div>
+    <div class="figure-scroll"><button aria-label="Zoom figure" aria-pressed="false"><img alt=""/></button></div>
+    <div class="figure-foot"><small>Click or tap the image to zoom</small>
+      <a target="_blank" rel="noopener">Full size ${icon('arrow-up-right')}</a></div>
+  </dialog>
+  <div role="status" class="toast"></div>`;
 
 /* ============================================================
    GitHub contributions — generated by GitHub Actions, read as static data
@@ -423,7 +445,7 @@ updateSection();
 
 const layouts = document.querySelectorAll('[data-layout]');
 layouts.forEach(btn => btn.onclick = () => {
-  document.querySelector('.library').classList.toggle('list', btn.dataset.layout === 'list');
+  document.querySelector('.papers').classList.toggle('grid', btn.dataset.layout === 'grid');
   layouts.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
 });
 const filters = document.querySelectorAll('[data-filter]');
@@ -440,6 +462,26 @@ document.querySelectorAll('.paper [aria-controls]').forEach(btn => btn.onclick =
   panel.hidden = !panel.hidden;
   btn.setAttribute('aria-expanded', String(!panel.hidden));
 });
+
+const viewer = document.getElementById('figure-modal');
+const zoom = viewer.querySelector('.figure-scroll button');
+const viewport = viewer.querySelector('.figure-scroll');
+document.querySelectorAll('button.paper-media').forEach(button => button.onclick = () => {
+  const image = button.querySelector('img');
+  viewer.querySelector('h2').textContent = image.alt;
+  viewer.querySelector('img').src = image.src;
+  viewer.querySelector('a').href = image.src;
+  zoom.setAttribute('aria-pressed', 'false');
+  viewer.showModal();
+  viewport.scrollTo(0, 0);
+});
+zoom.onclick = e => {
+  const rect = zoom.getBoundingClientRect();
+  const x = e.detail ? (e.clientX - rect.left) / rect.width : 0.5;
+  const y = e.detail ? (e.clientY - rect.top) / rect.height : 0.5;
+  zoom.setAttribute('aria-pressed', String(zoom.getAttribute('aria-pressed') !== 'true'));
+  viewport.scrollTo(x * zoom.clientWidth - viewport.clientWidth / 2, y * zoom.clientHeight - viewport.clientHeight / 2);
+};
 
 const modal = document.getElementById('cite-modal');
 const citeContent = document.getElementById('cite-content');
@@ -459,11 +501,13 @@ document.querySelectorAll('[data-cite]').forEach(btn => btn.onclick = () => {
   selectFormat('bibtex');
   modal.showModal();
 });
-modal.querySelector('[aria-label="Close"]').onclick = () => modal.close();
-modal.onclick = e => {
-  const rect = modal.getBoundingClientRect();
-  if (e.target === modal && (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom)) modal.close();
-};
+for (const dialog of [modal, viewer]) {
+  dialog.querySelector('[aria-label="Close"]').onclick = () => dialog.close();
+  dialog.onclick = e => {
+    const rect = dialog.getBoundingClientRect();
+    if (e.target === dialog && (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom)) dialog.close();
+  };
+}
 
 const toast = document.querySelector('.toast');
 let timer;

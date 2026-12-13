@@ -20,7 +20,7 @@ Publication display data and citation data live in the same publication object, 
 
 The order in `publications` determines the default display order. The type filter reads `citation.type` (`article` or `inproceedings`). The count is computed from the visible records; do not count drafts. Use a unique `id` on every paper. Keep the existing author format (`Surname, Initials., Surname, Initials., & Surname, Initials.`) for the citation exporter. Check exported names against the official metadata.
 
-`thumbnail` optionally provides a compressed first-page preview, otherwise `coverUrl` is used. Keep `coverAlt` descriptive. A `figure` object with `src` and `caption` adds a paper figure to the expanded Summary. Omit `figure` if unavailable and omit `pdfUrl` if only a publisher link is available. The preview files live in `assets/figures/`. Fonts and icons are self-hosted, with license files in `assets/fonts/` and `assets/`.
+Publications default to horizontal rows. Set `framework: { src, caption }` to a complete architecture or method diagram in `assets/figures/`. Cite the figure number only when checked against the paper. The LiteCrackNAS illustration is from the author's presentation (slide 6). To show a corresponding demo instead, set `videoUrl` and optionally `posterUrl`; keep the framework as its fallback poster. If no demo or diagram is available the record can still use `coverUrl` and `coverAlt`. Use `figure` for a **different** supporting figure inside Summary. Omit `pdfUrl` if only the publisher link is available. Fonts and icons are self-hosted, with license files in `assets/fonts/` and `assets/`.
 
 ## GitHub contribution calendar
 

@@ -53,7 +53,7 @@ window.SITE_CONTENT = {
   publications: [
     {
       id: 'aei-2025',
-      thumbnail: 'assets/figures/aei-2025-cover.webp',
+      framework: { src: 'assets/figures/aei-2025-framework.webp', caption: 'Fig. 1 · DPSO search and network evaluation workflow' },
       figure: { src: 'assets/figures/aei-2025.webp', caption: 'Fig. 8 · UAV platform for road crack detection' },
       title: 'Automatic lightweight networks for real-time road crack detection with DPSO',
       authorsHtml: 'Zhu G., Shen S.-L., <b>Yao J.</b>, Wang M., Zhuang J., Fan Z.',
@@ -79,7 +79,7 @@ window.SITE_CONTENT = {
     },
     {
       id: 'litecracknas-2026',
-      thumbnail: 'assets/figures/litecracknas-2026-cover.webp',
+      framework: { src: 'assets/figures/litecracknas-2026-framework.webp', caption: 'LiteCrackNAS · Candidate generation and diversity-aware selection' },
       title: 'LiteCrackNAS: A lightweight neural architecture search framework with a diversity-aware strategy for pavement crack segmentation',
       authorsHtml: 'Wang M., Li S., <b>Yao J.</b>, Zhu G., Zhuang J., Fan Z., Zhang W.',
       venue: 'Computer-Aided Civil and Infrastructure Engineering · 2026, 52: 100265 · DOI: 10.1016/j.cacaie.2026.100265',
@@ -103,8 +103,7 @@ window.SITE_CONTENT = {
     },
     {
       id: 'cec-2025',
-      thumbnail: 'assets/figures/cec-2025-cover.webp',
-      figure: { src: 'assets/figures/cec-2025.webp', caption: 'Fig. 2 · Network architecture found on DRIVE' },
+      framework: { src: 'assets/figures/cec-2025-framework.webp', caption: 'Fig. 2 · U-shaped network discovered on DRIVE' },
       title: 'U-Shaped Network Based on Particle Swarm Optimization for Retinal Vessel Segmentation',
       authorsHtml: '<b>Yao J.</b>, Zhu G., Zhuang J., Hao Z., Li W., Fan Z.',
       venue: 'IEEE CEC 2025 · pp. 1–8 · DOI: 10.1109/CEC65147.2025.11043060',
@@ -128,7 +127,7 @@ window.SITE_CONTENT = {
     },
     {
       id: 'isoirs-2026',
-      thumbnail: 'assets/figures/isoirs-2026-cover.webp',
+      framework: { src: 'assets/figures/isoirs-2026-framework.webp', caption: 'Fig. 1 · Segmentation framework and causal-inspired channel attention' },
       figure: { src: 'assets/figures/isoirs-2026.webp', caption: 'Fig. 3 · Activation maps at different decoder stages' },
       title: 'Domain-Generalized Road Crack Segmentation Via Causal-Inspired Channel Attention',
       authorsHtml: 'Yin Y., Zhu G., <b>Yao J.</b>, Li Z., Zhuang J., Fan Z.',
@@ -153,7 +152,7 @@ window.SITE_CONTENT = {
     },
     {
       id: 'mind-2025',
-      thumbnail: 'assets/figures/mind-2025-cover.webp',
+      framework: { src: 'assets/figures/mind-2025-framework.webp', caption: 'Fig. 1 · CAD-CMOEA dual-population search procedure' },
       figure: { src: 'assets/figures/mind-2025.webp', caption: 'Fig. 2 · Non-dominated solutions on LIR-CMOP3' },
       title: 'A Causality-Guided Adaptive Dual-Population Evolutionary Algorithm for Constrained Multi-Objective Optimization',
       authorsHtml: 'Huang J., Wang Z., Li W., Hu J., Xu B., Huang S., <b>Yao J.</b>, Li Y., Fan Z.',
@@ -178,7 +177,7 @@ window.SITE_CONTENT = {
     },
     {
       id: 'cac-2025',
-      thumbnail: 'assets/figures/cac-2025-cover.webp',
+      framework: { src: 'assets/figures/cac-2025-framework.webp', caption: 'Fig. 5 · Road crack detection framework on the Tank robot' },
       figure: { src: 'assets/figures/cac-2025.webp', caption: 'Fig. 1 · Mobile robot in four inspection scenarios' },
       title: 'Design and Implementation of a Mobile Robot System for Road Crack Detection',
       authorsHtml: 'Du Y., Zhu G., Yin Y., Zeng X., <b>Yao J.</b>, Fan Z.',
