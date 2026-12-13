@@ -26,7 +26,7 @@ window.SITE_CONTENT = {
     degree: 'M.S. student in Computer Science',
     school: 'UESTC',
     schoolName: 'University of Electronic Science and Technology of China',
-    summary: 'I build lightweight vision models for road inspection using neural architecture search, and optimize LLM inference on Ascend NPUs.'
+    summary: 'My research focuses on embodied AI, on-device model deployment, and inference optimization.'
   },
 
   experience: [
