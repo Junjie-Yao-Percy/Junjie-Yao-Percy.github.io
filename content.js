@@ -53,12 +53,15 @@ window.SITE_CONTENT = {
   publications: [
     {
       id: 'aei-2025',
+      projectUrl: 'projects/dpso-nas/',
+      videoUrl: 'projects/dpso-nas/preview.mp4',
+      posterUrl: 'projects/dpso-nas/poster.webp',
       framework: { src: 'assets/figures/aei-2025-framework.webp', caption: 'Fig. 1 · DPSO search and network evaluation workflow' },
       figure: { src: 'assets/figures/aei-2025.webp', caption: 'Fig. 8 · UAV platform for road crack detection' },
       title: 'Automatic lightweight networks for real-time road crack detection with DPSO',
       authorsHtml: 'Zhu G., Shen S.-L., <b>Yao J.</b>, Wang M., Zhuang J., Fan Z.',
       venue: 'Adv. Eng. Informatics · 2025, 68: 103610 · DOI: 10.1016/j.aei.2025.103610',
-      summary: 'We propose a lightweight network auto-search method based on Discrete Particle Swarm Optimization (DPSO) for real-time road crack detection. The approach significantly reduces model size and compute cost while maintaining detection accuracy, enabling real-time inference on embedded devices.',
+      summary: 'We use discrete particle swarm optimization (DPSO) to search for a lightweight encoder–decoder that segments road cracks pixel by pixel. The resulting AutoCrackNet has 0.043 million parameters and achieves an F1 score of 92.22% on CrackForest. It runs at 29 FPS on a Jetson Xavier NX mounted on a UAV.',
       readUrl: 'https://www.sciencedirect.com/science/article/abs/pii/S1474034625005038',
       pdfUrl: 'papers/aei-2025-dpso.pdf',
       coverUrl: 'papers/covers/aei-2025-1.png',

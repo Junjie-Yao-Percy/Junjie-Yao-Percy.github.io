@@ -22,6 +22,8 @@ The order in `publications` determines the default display order. The type filte
 
 Publications default to horizontal rows. Set `framework: { src, caption }` to a complete architecture or method diagram in `assets/figures/`. Cite the figure number only when checked against the paper. The LiteCrackNAS illustration is from the author's presentation (slide 6). To show a corresponding demo instead, set `videoUrl` and optionally `posterUrl`; keep the framework as its fallback poster. If no demo or diagram is available the record can still use `coverUrl` and `coverAlt`. Use `figure` for a **different** supporting figure inside Summary. Omit `pdfUrl` if only the publisher link is available. Fonts and icons are self-hosted, with license files in `assets/fonts/` and `assets/`.
 
+For a video with a dedicated project page, also set `projectUrl`. The title, preview and Project link then open the project. `videoUrl` should point to a small silent loop. The original PDF stays at `pdfUrl`. For AutoCrackNet, edit the project narrative in `projects/dpso-nas/index.html`; the English and Chinese videos must use the same timeline for chapter navigation. Both pages use `publication.js` for BibTeX and theme switching.
+
 ## GitHub contribution calendar
 
 The contribution calendar is not edited in `content.js`. Its dates are generated from the visitor's current date, while `.github/workflows/refresh-github-contributions.yml` queries GitHub's contribution calendar every six hours and writes the result to `data/github-contributions.json`.
@@ -42,6 +44,8 @@ Before deployment, check JavaScript syntax:
 ```powershell
 node --check content.js
 node --check app.js
+node --check publication.js
+node --check projects/dpso-nas/project.js
 node --check field.js
 ```
 

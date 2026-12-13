@@ -147,6 +147,15 @@ function renderAbout() {
 
 function renderPaperMedia(p) {
   const figure = p.framework || { src: p.coverUrl, caption: p.coverAlt };
+  if (p.videoUrl && p.projectUrl) {
+    return `<div class="paper-media preview">
+      <a href="${escapeHtml(p.projectUrl)}" aria-label="View project and full video: ${escapeHtml(p.title)}">
+        <video muted loop playsinline preload="none" aria-hidden="true"
+          poster="${escapeHtml(p.posterUrl || figure.src)}" src="${escapeHtml(p.videoUrl)}"></video>
+      </a>
+      <button aria-label="Play preview" hidden>${icon('play')}${icon('pause')}</button>
+    </div>`;
+  }
   if (p.videoUrl) {
     return `<video class="paper-media" controls playsinline muted preload="none" aria-label="Demo: ${escapeHtml(p.title)}"
       poster="${escapeHtml(p.posterUrl || figure.src)}" src="${escapeHtml(p.videoUrl)}"></video>`;
@@ -160,16 +169,20 @@ function renderPaperMedia(p) {
 function renderPaper(p) {
   const id = escapeHtml(p.id);
   const c = p.citation;
+  const pdfLink = p.projectUrl
+    ? `<a href="${escapeHtml(p.pdfUrl)}" download aria-label="Download PDF" title="Download PDF">${icon('arrow-down')}PDF</a>`
+    : external(p.pdfUrl, icon('file-text') + 'PDF');
   const venue = c.type === 'article' ? c.venue : p.venue.split(' · ')[0].replace(/ \d{4}$/, '');
   return `<article class="paper" data-pub="${id}" data-kind="${escapeHtml(c.type)}">
     ${renderPaperMedia(p)}
     <div class="paper-body">
-      <h3>${external(p.readUrl, escapeHtml(p.title))}</h3>
+      <h3>${p.projectUrl ? `<a href="${escapeHtml(p.projectUrl)}">${escapeHtml(p.title)}</a>` : external(p.readUrl, escapeHtml(p.title))}</h3>
       <p class="authors">${p.authorsHtml.split(', ').map(name => `<span>${name}</span>`).join(', ')}</p>
       <p class="venue">${escapeHtml(venue)} ${c.year}${p.coverBadge?.label === 'Open Access' ? ' <span>Open Access</span>' : ''}</p>
       <div class="actions">
+        ${p.projectUrl ? `<a href="${escapeHtml(p.projectUrl)}">${icon('play')}Project</a>` : ''}
         ${external(p.readUrl, icon('arrow-up-right') + 'Paper')}
-        ${p.pdfUrl ? external(p.pdfUrl, icon('file-text') + 'PDF') : ''}
+        ${p.pdfUrl ? pdfLink : ''}
         <button data-cite="${id}">${icon('quote')}Cite</button>
         <button aria-controls="summary-${id}" aria-expanded="false">Summary ${icon('chevron-down')}</button>
       </div>
@@ -344,40 +357,6 @@ const CITES = Object.fromEntries(
   SITE.publications.map(publication => [publication.id, publication.citation])
 );
 
-function makeCiteKey(c) {
-  const first = c.authors.split(',')[0].split(' ').pop().toLowerCase().replace(/[^a-z]/g, '');
-  return first + c.year + (c.title.split(' ')[0] || 'paper').toLowerCase();
-}
-function toBibTeX(c) {
-  const key = makeCiteKey(c).replace(/[^a-z0-9]/g, '');
-  // The site stores APA-style authors; BibTeX needs one name per `and`.
-  const authors = c.authors.replace(/, (?:& )?(?=[\p{L}-]+, )/gu, ' and ');
-  if (c.type === 'article') {
-    return [
-      `@article{${key},`,
-      `  title    = {{${c.title}}},`,
-      `  author   = {${authors}},`,
-      `  journal  = {${c.venue}},`,
-      `  volume   = {${c.vol}},`,
-      `  pages    = {${c.pages.replaceAll('–', '--')}},`,
-      `  year     = {${c.year}},`,
-      `  publisher= {${c.publisher}},`,
-      `  doi      = {${c.doi || ''}}`,
-      `}`
-    ].join('\n');
-  }
-  return [
-    `@inproceedings{${key},`,
-    `  title    = {{${c.title}}},`,
-    `  author   = {${authors}},`,
-    `  booktitle= {${c.venue}},`,
-    `  pages    = {${c.pages.replaceAll('–', '--')}},`,
-    `  year     = {${c.year}},`,
-    `  publisher= {${c.publisher}},`,
-    `  doi      = {${c.doi || ''}}`,
-    `}`
-  ].join('\n');
-}
 function toAPA(c) {
   const volStr = c.vol ? `, ${c.vol}` : '';
   if (c.type === 'article') {
@@ -393,17 +372,7 @@ function toMLA(c) {
   return `${c.authors} "${c.title}." ${c.venue}, ${c.year}, pp. ${c.pages}.${doiTail}`;
 }
 
-const theme = document.querySelector('.theme');
-function applyTheme(dark) {
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  theme.setAttribute('aria-pressed', String(dark));
-  document.querySelector('meta[name=theme-color]').content = dark ? '#05070e' : '#ffffff';
-}
-applyTheme(document.documentElement.dataset.theme === 'dark');
-theme.onclick = () => {
-  applyTheme(document.documentElement.dataset.theme !== 'dark');
-  try { localStorage.setItem('lab-theme', document.documentElement.dataset.theme); } catch {}
-};
+initTheme();
 
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('nav');
@@ -461,6 +430,34 @@ document.querySelectorAll('.paper [aria-controls]').forEach(btn => btn.onclick =
   const panel = document.getElementById(btn.getAttribute('aria-controls'));
   panel.hidden = !panel.hidden;
   btn.setAttribute('aria-expanded', String(!panel.hidden));
+});
+
+// Keep previews silent and off the network until the paper is in view.
+document.querySelectorAll('.preview').forEach(preview => {
+  const video = preview.querySelector('video');
+  const button = preview.querySelector('button');
+  let enabled = !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+  let visible = false;
+  function sync() {
+    if (enabled && visible && !document.hidden) video.play().catch(() => {});
+    else video.pause();
+  }
+  function updateButton() {
+    button.classList.toggle('playing', !video.paused);
+    button.setAttribute('aria-label', video.paused ? 'Play preview' : 'Pause preview');
+  }
+  video.onplay = video.onpause = updateButton;
+  video.onerror = () => { button.hidden = true; };
+  button.hidden = false;
+  button.onclick = () => {
+    enabled = video.paused;
+    sync();
+  };
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(preview);
+  document.addEventListener('visibilitychange', sync);
 });
 
 const viewer = document.getElementById('figure-modal');

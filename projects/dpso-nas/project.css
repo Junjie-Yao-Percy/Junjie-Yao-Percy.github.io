@@ -1,0 +1,72 @@
+:root { scroll-padding-top:28px }
+body { background:radial-gradient(ellipse 800px 490px at 50% 0,var(--wash),transparent),var(--paper) }
+.mast,main,footer { width:min(91%,924px);margin:auto }
+.mast,.mast a,.resources,.resources a,#watch,.toolbar,.chapters,.languages,#copy { display:flex;align-items:center }
+.mast { justify-content:space-between;height:68px;color:var(--text);font-size:15px;font-weight:550 }
+.mast a,#copy,.resources a { gap:7px;min-height:42px }
+.intro { text-align:center;padding:16px 0 36px }
+.journal { color:var(--accent);font-weight:600;font-size:15px }
+.journal span { padding:0 4px }
+h1 { font-size:clamp(46px,7vw,80px);font-weight:620;margin:8px 0;color:var(--ink);line-height:1.07 }
+.title { font-size:clamp(21px,2.35vw,29px);font-weight:490;line-height:1.24;letter-spacing:-.025em;text-wrap:balance;color:var(--ink);max-width:760px;margin:auto }
+.byline { margin:20px auto;color:var(--text);text-wrap:balance;line-height:1.85 }
+.title span,.byline span,.byline a { white-space:nowrap }
+.byline a,.doi,#copy { color:var(--accent);font-weight:560 }
+.byline a:hover,.doi:hover { text-decoration:underline }
+.resources { justify-content:center;gap:24px;font-weight:550;font-size:15px }
+.resources .button { padding:0 18px }
+.player { position:relative;overflow:hidden;border-radius:18px;background:#11203b;box-shadow:0 10px 36px #14234812 }
+video { display:block;width:100%;height:auto;aspect-ratio:16/9 }
+#watch { position:absolute;inset:0;width:100%;align-items:flex-start;padding:3.4% 4%;background:linear-gradient(#0a1b39cc,transparent 34%);color:white;gap:.65em;font-size:clamp(16px,2.6vw,25px);letter-spacing:-.025em;font-weight:600;line-height:1.7 }
+#watch .icon { width:1.7em;height:1.7em;border-radius:50%;background:white;color:#172c4d;padding:.43em;transition:transform .25s }
+#watch:hover .icon { transform:scale(1.08) }
+#watch span { margin-left:auto;font-weight:500;font-size:.8em;line-height:2.12;font-variant-numeric:tabular-nums }
+#watch:focus-visible,video:focus-visible { outline-offset:-5px }
+.toolbar { margin:16px 0;gap:34px }
+.chapters { flex:1;justify-content:space-between;gap:12px }
+.chapters button { text-align:left;font-weight:550;font-size:15px;min-height:44px }
+.chapters span { display:block;color:var(--muted);font-size:13px;font-weight:480;font-variant-numeric:tabular-nums }
+.chapters [aria-current],.chapters [aria-current] span { color:var(--accent) }
+.languages { border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex:none }
+.languages button { font-size:14px;font-weight:580;width:48px;height:36px;border-radius:7px;color:var(--muted) }
+.languages [aria-pressed=true] { color:var(--accent);background:var(--wash) }
+figcaption { color:var(--muted);font-size:14px;line-height:1.55;margin-top:14px }
+.demo figcaption { max-width:750px }
+section,footer { max-width:760px;margin:auto }
+section { padding:52px 0 }
+h2 { font-size:clamp(29px,4vw,38px);font-weight:560 }
+section p { margin-top:18px;font-size:18px;line-height:1.7 }
+section figure { margin-top:26px }
+section img { width:100%;height:auto;display:block;border-radius:10px }
+.workflow a { display:block;background:white;border-radius:12px;border:1px solid var(--line);padding:3%;cursor:zoom-in }
+.labels { display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:14px;margin-top:8px;color:var(--text);font-weight:550 }
+#copy,.doi { font-size:14px }
+#copy:hover { color:var(--ink) }
+pre { background:var(--surface);max-height:none }
+footer a:first-child { margin:0 }
+@media(max-width:800px) {
+  .toolbar { flex-direction:column-reverse;gap:6px;margin-top:10px }
+  .languages { align-self:flex-end }
+  .chapters { width:100%;gap:4px }
+  .chapters button { font-size:14px }
+}
+@media(max-width:610px) {
+  .mast { height:53px }
+  .intro { padding:20px 0 25px }
+  .journal,.resources,.resources .button { font-size:clamp(12px,3.6vw,14px) }
+  h1 { font-size:13vw;margin:10px 0 }
+  .title { font-size:clamp(18px,5.2vw,22px) }
+  .byline { font-size:14px;margin:15px auto;max-width:360px }
+  .resources { gap:4vw }
+  .resources a { gap:4px }
+  .resources .button { padding-inline:12px }
+  .player { border-radius:11px }
+  .toolbar { display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center }
+  .chapters { display:grid;grid-template-columns:repeat(3,1fr);gap:8px 4px }
+  .chapters button { font-size:clamp(12px,3.45vw,14px);line-height:1.5 }
+  .languages { flex-direction:column;align-self:center }
+  .languages button { width:40px;height:40px }
+  section { padding:36px 0 }
+  section p { font-size:16px }
+  .labels,figcaption,pre { font-size:13px }
+}
