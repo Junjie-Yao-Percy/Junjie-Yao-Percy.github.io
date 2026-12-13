@@ -20,7 +20,7 @@ Publication display data and citation data live in the same publication object, 
 
 The order in `publications` determines the default display order. The type filter reads `citation.type` (`article` or `inproceedings`). The count is computed from the visible records; do not count drafts. Use a unique `id` on every paper. Keep the existing author format (`Surname, Initials., Surname, Initials., & Surname, Initials.`) for the citation exporter. Check exported names against the official metadata.
 
-`illustration` is optional decorative cover art, not an experimental figure. Omit it to fall back to `coverUrl` and `coverAlt`. Omit `pdfUrl` for papers with only a publisher page. The portrait and illustrations are editable files in `assets/art/`. Fonts and icons are self-hosted, with license files in `assets/fonts/` and `assets/`.
+`thumbnail` optionally provides a compressed first-page preview, otherwise `coverUrl` is used. Keep `coverAlt` descriptive. A `figure` object with `src` and `caption` adds a paper figure to the expanded Summary. Omit `figure` if unavailable and omit `pdfUrl` if only a publisher link is available. The preview files live in `assets/figures/`. Fonts and icons are self-hosted, with license files in `assets/fonts/` and `assets/`.
 
 ## GitHub contribution calendar
 
@@ -31,6 +31,7 @@ The page loads that generated file automatically and checks for a newer deployed
 ## Files that normally should not be changed
 
 - `styles.css` — colors, layout, responsive behavior, animations
+- `field.js` — hero motion and controls for the three decorative textures in `assets/fields/`
 - `app.js` — rendering functions and interactive behavior
 - `index.html` — minimal page shell and asset loading order
 
@@ -41,6 +42,7 @@ Before deployment, check JavaScript syntax:
 ```powershell
 node --check content.js
 node --check app.js
+node --check field.js
 ```
 
 Then open the site through a local HTTP server rather than directly with `file://`.

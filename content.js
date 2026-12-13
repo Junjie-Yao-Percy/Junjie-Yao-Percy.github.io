@@ -26,7 +26,7 @@ window.SITE_CONTENT = {
     degree: 'M.S. student in Computer Science',
     school: 'UESTC',
     schoolName: 'University of Electronic Science and Technology of China',
-    summary: 'I use neural architecture search to build lightweight vision models for road inspection on edge devices. I also work on efficient LLM inference on Ascend NPUs.'
+    summary: 'I build lightweight vision models for road inspection using neural architecture search, and optimize LLM inference on Ascend NPUs.'
   },
 
   experience: [
@@ -53,7 +53,8 @@ window.SITE_CONTENT = {
   publications: [
     {
       id: 'aei-2025',
-      illustration: 'assets/art/aei-2025.svg',
+      thumbnail: 'assets/figures/aei-2025-cover.webp',
+      figure: { src: 'assets/figures/aei-2025.webp', caption: 'Fig. 8 · UAV platform for road crack detection' },
       title: 'Automatic lightweight networks for real-time road crack detection with DPSO',
       authorsHtml: 'Zhu G., Shen S.-L., <b>Yao J.</b>, Wang M., Zhuang J., Fan Z.',
       venue: 'Adv. Eng. Informatics · 2025, 68: 103610 · DOI: 10.1016/j.aei.2025.103610',
@@ -78,7 +79,7 @@ window.SITE_CONTENT = {
     },
     {
       id: 'litecracknas-2026',
-      illustration: 'assets/art/litecracknas-2026.svg',
+      thumbnail: 'assets/figures/litecracknas-2026-cover.webp',
       title: 'LiteCrackNAS: A lightweight neural architecture search framework with a diversity-aware strategy for pavement crack segmentation',
       authorsHtml: 'Wang M., Li S., <b>Yao J.</b>, Zhu G., Zhuang J., Fan Z., Zhang W.',
       venue: 'Computer-Aided Civil and Infrastructure Engineering · 2026, 52: 100265 · DOI: 10.1016/j.cacaie.2026.100265',
@@ -102,7 +103,8 @@ window.SITE_CONTENT = {
     },
     {
       id: 'cec-2025',
-      illustration: 'assets/art/cec-2025.svg',
+      thumbnail: 'assets/figures/cec-2025-cover.webp',
+      figure: { src: 'assets/figures/cec-2025.webp', caption: 'Fig. 2 · Network architecture found on DRIVE' },
       title: 'U-Shaped Network Based on Particle Swarm Optimization for Retinal Vessel Segmentation',
       authorsHtml: '<b>Yao J.</b>, Zhu G., Zhuang J., Hao Z., Li W., Fan Z.',
       venue: 'IEEE CEC 2025 · pp. 1–8 · DOI: 10.1109/CEC65147.2025.11043060',
@@ -126,7 +128,8 @@ window.SITE_CONTENT = {
     },
     {
       id: 'isoirs-2026',
-      illustration: 'assets/art/isoirs-2026.svg',
+      thumbnail: 'assets/figures/isoirs-2026-cover.webp',
+      figure: { src: 'assets/figures/isoirs-2026.webp', caption: 'Fig. 3 · Activation maps at different decoder stages' },
       title: 'Domain-Generalized Road Crack Segmentation Via Causal-Inspired Channel Attention',
       authorsHtml: 'Yin Y., Zhu G., <b>Yao J.</b>, Li Z., Zhuang J., Fan Z.',
       venue: 'ISoIRS 2026 · IEEE · pp. 1–6 · DOI: 10.1109/ISOIRS70157.2026.11545303',
@@ -150,7 +153,8 @@ window.SITE_CONTENT = {
     },
     {
       id: 'mind-2025',
-      illustration: 'assets/art/mind-2025.svg',
+      thumbnail: 'assets/figures/mind-2025-cover.webp',
+      figure: { src: 'assets/figures/mind-2025.webp', caption: 'Fig. 2 · Non-dominated solutions on LIR-CMOP3' },
       title: 'A Causality-Guided Adaptive Dual-Population Evolutionary Algorithm for Constrained Multi-Objective Optimization',
       authorsHtml: 'Huang J., Wang Z., Li W., Hu J., Xu B., Huang S., <b>Yao J.</b>, Li Y., Fan Z.',
       venue: 'MIND 2025 · IEEE · pp. 217–222 · DOI: 10.1109/MIND67540.2025.11351801',
@@ -174,7 +178,8 @@ window.SITE_CONTENT = {
     },
     {
       id: 'cac-2025',
-      illustration: 'assets/art/cac-2025.svg',
+      thumbnail: 'assets/figures/cac-2025-cover.webp',
+      figure: { src: 'assets/figures/cac-2025.webp', caption: 'Fig. 1 · Mobile robot in four inspection scenarios' },
       title: 'Design and Implementation of a Mobile Robot System for Road Crack Detection',
       authorsHtml: 'Du Y., Zhu G., Yin Y., Zeng X., <b>Yao J.</b>, Fan Z.',
       venue: 'CAC 2025 · IEEE · pp. 5665–5670 · DOI: 10.1109/CAC67268.2025.11487324',

@@ -99,7 +99,7 @@ function renderContributionGraph() {
 }
 
 function icon(name) {
-  return `<svg class="icon icon-${name}" aria-hidden="true"><use href="assets/icons.svg#${name}"/></svg>`;
+  return `<svg class="icon icon-${name}" aria-hidden="true"><use href="assets/icons.svg?v=lab1#${name}"/></svg>`;
 }
 
 function external(url, content) {
@@ -108,9 +108,9 @@ function external(url, content) {
 
 function renderHeader() {
   return `<header class="top"><div class="wrap bar">
-    <a class="signature" href="#about">${escapeHtml(SITE.hero.nameEn)}<span>.</span></a>
+    <a class="signature" href="#about"><img width="40" height="40" src="assets/mark.svg?v=lab1" alt=""/>${escapeHtml(SITE.hero.nameEn)}</a>
     <nav id="nav" aria-label="Main">${SITE.navigation.map(item =>
-      `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`).join('')}</nav>
+      `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}${item.href === '#contact' ? icon('arrow-up-right') : ''}</a>`).join('')}</nav>
     <button class="theme" aria-label="Dark mode">${icon('moon')}${icon('sun')}</button>
     <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu">${icon('menu')}${icon('x')}</button>
   </div></header>`;
@@ -125,14 +125,23 @@ function profiles() {
 function renderAbout() {
   const h = SITE.hero;
   return `<section id="about" class="hero">
-    <div class="bio">
-      <p class="status">${escapeHtml(h.status)}</p>
-      <h1><span>${escapeHtml(h.nameEn)}<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10Q108 -3 285 5Q299 6 295 9Q187 3 15 13Q-1 14 2 10Z"/></svg></span> <small lang="zh-CN">${escapeHtml(h.nameZh)}</small></h1>
-      <p class="degree">${escapeHtml(h.degree)} at <abbr title="${escapeHtml(h.schoolName)}">${escapeHtml(h.school)}</abbr></p>
-      <p class="summary">${escapeHtml(h.summary)}</p>
-      <div class="profiles"><a class="button" href="mailto:${escapeHtml(SITE.contact.email)}">${icon('mail')}Email</a>${profiles()}</div>
+    <div class="backdrop" aria-hidden="true">
+      <div class="field"><img src="assets/fields/0.webp" width="2000" height="1560" alt="" fetchpriority="high"/><canvas></canvas></div>
     </div>
-    <img class="portrait" src="assets/art/desk.svg" width="560" height="390" alt="Illustration of Yao Junjie working at his laptop" fetchpriority="high" />
+    <div class="wrap stage">
+      <div class="bio">
+        <p class="status">${escapeHtml(h.status)}</p>
+        <h1>${escapeHtml(h.nameEn)} <span lang="zh-CN">${escapeHtml(h.nameZh)}</span></h1>
+        <p class="degree">${escapeHtml(h.degree)} at <abbr title="${escapeHtml(h.schoolName)}">${escapeHtml(h.school)}</abbr></p>
+        <p class="summary">${escapeHtml(h.summary)}</p>
+        <div class="profiles"><a class="button" href="#publications">View publications ${icon('arrow-down')}</a>${profiles()}</div>
+      </div>
+      <div class="art-controls" role="group" aria-label="Particle sculpture">
+        <button class="run" aria-label="Pause animation">${icon('pause')}${icon('play')}</button>
+        <div class="modes">${[1,2,3].map(i => `<button data-mode="${i-1}" aria-label="Composition ${i}" aria-pressed="${i === 1}"></button>`).join('')}</div>
+        <span aria-live="polite" class="number">01 / 03</span>
+      </div>
+    </div>
   </section>`;
 }
 
@@ -140,9 +149,9 @@ function renderPaper(p) {
   const id = escapeHtml(p.id);
   const c = p.citation;
   const venue = c.type === 'article' ? c.venue : p.venue.split(' · ')[0].replace(/ \d{4}$/, '');
-  const cover = `<img src="${escapeHtml(p.illustration || p.coverUrl)}" alt="${p.illustration ? '' : escapeHtml(p.coverAlt)}" width="360" height="216" loading="lazy"/>`;
+  const cover = `<img src="${escapeHtml(p.thumbnail || p.coverUrl)}" alt="${escapeHtml(p.coverAlt)}" width="800" height="1067" loading="lazy"/>`;
   return `<article class="paper" data-pub="${id}" data-kind="${escapeHtml(c.type)}">
-    <a href="${escapeHtml(p.pdfUrl || p.readUrl)}" class="cover" target="_blank" rel="noopener" aria-label="${p.pdfUrl ? 'Open PDF' : 'Read paper'}: ${escapeHtml(p.title)}">${cover}</a>
+    <a href="${escapeHtml(p.pdfUrl || p.readUrl)}" class="cover" target="_blank" rel="noopener" aria-label="${p.pdfUrl ? 'Open PDF' : 'Read paper'}: ${escapeHtml(p.title)}">${cover}<span>${icon('arrow-up-right')}</span></a>
     <div class="paper-body">
       <div class="venue">${escapeHtml(venue)} <span>·</span> ${c.year}</div>
       <h3>${external(p.readUrl, escapeHtml(p.title))}</h3>
@@ -154,6 +163,7 @@ function renderPaper(p) {
         <button aria-controls="summary-${id}" aria-expanded="false">Summary ${icon('chevron-down')}</button>
       </div>
       <div class="abstract" id="summary-${id}" hidden>
+        ${p.figure ? `<figure>${external(p.figure.src, `<img loading="lazy" alt="${escapeHtml(p.figure.caption)}" src="${escapeHtml(p.figure.src)}"/>`)}<figcaption>${escapeHtml(p.figure.caption)} ${icon('expand')}</figcaption></figure>` : ''}
         <p>${escapeHtml(p.summary)}</p>
         <small>${escapeHtml(p.venue)} · ${escapeHtml(p.tag?.label)}${p.coverBadge?.label === 'Open Access' ? ' · Open Access' : ''}</small>
       </div>
@@ -164,13 +174,16 @@ function renderPaper(p) {
 function renderPublications() {
   return `<section id="publications">
     <div class="heading"><h2>Publications<sup aria-live="polite">${SITE.publications.length}</sup></h2>
-      <div class="filters" role="group" aria-label="Filter publications">
+      <div class="tools"><div class="filters" role="group" aria-label="Filter publications">
         <button data-filter="all" aria-pressed="true">All</button>
         <button data-filter="article" aria-pressed="false">Journals</button>
         <button data-filter="inproceedings" aria-pressed="false">Conferences</button>
-      </div>
+      </div><div class="view" role="group" aria-label="Publication layout">
+        <button data-layout="grid" aria-label="Grid view" aria-pressed="true">${icon('layout-grid')}</button>
+        <button data-layout="list" aria-label="List view" aria-pressed="false">${icon('list')}</button>
+      </div></div>
     </div>
-    ${SITE.publications.map(renderPaper).join('')}
+    <div class="library">${SITE.publications.map(renderPaper).join('')}</div>
     ${SITE.worksInProgress.length ? `<aside class="draft"><h3>Work in progress</h3>
       ${SITE.worksInProgress.map(p => `<p>${escapeHtml(p.title)}</p><small>${p.authorsHtml} · ${escapeHtml(p.status)} · ${escapeHtml(p.venue)}</small>`).join('')}</aside>` : ''}
   </section>`;
@@ -235,7 +248,7 @@ function renderDialog() {
 }
 
 document.getElementById('site-root').innerHTML = `${renderHeader()}
-  <main class="wrap">${renderAbout()}${renderPublications()}${renderExperience()}${renderAwards()}${renderContact()}</main>
+  <main>${renderAbout()}<div class="wrap">${renderPublications()}${renderExperience()}${renderAwards()}${renderContact()}</div></main>
   ${renderDialog()}<div role="status" class="toast"></div>`;
 
 /* ============================================================
@@ -362,12 +375,12 @@ const theme = document.querySelector('.theme');
 function applyTheme(dark) {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   theme.setAttribute('aria-pressed', String(dark));
-  document.querySelector('meta[name=theme-color]').content = dark ? '#151a24' : '#fcfbf8';
+  document.querySelector('meta[name=theme-color]').content = dark ? '#05070e' : '#ffffff';
 }
 applyTheme(document.documentElement.dataset.theme === 'dark');
 theme.onclick = () => {
   applyTheme(document.documentElement.dataset.theme !== 'dark');
-  try { localStorage.setItem('theme', document.documentElement.dataset.theme); } catch {}
+  try { localStorage.setItem('lab-theme', document.documentElement.dataset.theme); } catch {}
 };
 
 const menu = document.querySelector('.menu');
@@ -390,6 +403,7 @@ const links = [...nav.querySelectorAll('a')];
 const sections = links.map(a => document.querySelector(a.hash));
 let current;
 function updateSection() {
+  document.querySelector('.top').classList.toggle('scrolled', window.scrollY > 20);
   const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
   const activeLink = links.findIndex(link => link.hash === location.hash);
   const targetVisible = activeLink >= 0 && sections[activeLink].getBoundingClientRect().top >= 0;
@@ -407,6 +421,11 @@ window.addEventListener('resize', updateSection);
 window.addEventListener('hashchange', updateSection);
 updateSection();
 
+const layouts = document.querySelectorAll('[data-layout]');
+layouts.forEach(btn => btn.onclick = () => {
+  document.querySelector('.library').classList.toggle('list', btn.dataset.layout === 'list');
+  layouts.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+});
 const filters = document.querySelectorAll('[data-filter]');
 const papers = [...document.querySelectorAll('.paper')];
 filters.forEach(btn => btn.onclick = () => {
