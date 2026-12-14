@@ -82,6 +82,9 @@ window.SITE_CONTENT = {
     },
     {
       id: 'litecracknas-2026',
+      projectUrl: 'projects/litecracknas/',
+      videoUrl: 'projects/litecracknas/preview.mp4',
+      posterUrl: 'projects/litecracknas/poster.webp',
       framework: { src: 'assets/figures/litecracknas-2026-framework.webp', caption: 'LiteCrackNAS · Candidate generation and diversity-aware selection' },
       title: 'LiteCrackNAS: A lightweight neural architecture search framework with a diversity-aware strategy for pavement crack segmentation',
       authorsHtml: 'Wang M., Li S., <b>Yao J.</b>, Zhu G., Zhuang J., Fan Z., Zhang W.',

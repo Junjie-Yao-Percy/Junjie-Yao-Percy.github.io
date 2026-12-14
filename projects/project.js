@@ -1,7 +1,7 @@
 initTheme();
 document.querySelector('.theme').hidden = false;
 
-const paper = window.SITE_CONTENT.publications.find(p => p.id === 'aei-2025');
+const paper = window.SITE_CONTENT.publications.find(p => p.id === document.body.dataset.paper);
 const bib = document.querySelector('#citation pre');
 bib.textContent = toBibTeX(paper.citation);
 bib.hidden = false;
@@ -61,7 +61,7 @@ languages.forEach(button => button.onclick = () => {
   const lang = button.dataset.lang;
   languages.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
   video.src = `search-${lang}.mp4`;
-  video.setAttribute('aria-label', `DPSO architecture search, silent animation with ${lang === 'zh' ? 'Chinese' : 'English'} text`);
+  video.setAttribute('aria-label', `${document.querySelector("h1").textContent} architecture search, silent animation with ${lang === 'zh' ? 'Chinese' : 'English'} text`);
   if (playing) playAt(time);
   else if (video.controls) {
     video.load();

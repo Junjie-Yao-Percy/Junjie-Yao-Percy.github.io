@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LiteCrackNAS · Diversity-aware search for pavement crack segmentation</title>
+  <meta name="description" content="See how LiteCrackNAS filters similar networks before training and how LiteCrackNet performs on the Jetson Orin NX.">
+  <meta name="theme-color" content="#05070e">
+  <meta property="og:image" content="https://junjie-yao-percy.github.io/projects/litecracknas/poster.webp">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="preload" href="../../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try { if (localStorage.getItem('lab-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+  </script>
+  <link rel="stylesheet" href="../../styles.css?v=dpso1">
+  <link rel="stylesheet" href="../project.css?v=lite1">
+</head>
+<body data-paper="litecracknas-2026">
+  <header class="mast">
+    <a href="../../#publications"><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#arrow-left"/></svg> Publications</a>
+    <button class="theme" aria-label="Dark mode" hidden>
+      <svg class="icon icon-moon" aria-hidden="true"><use href="../../assets/icons.svg#moon"/></svg>
+      <svg class="icon icon-sun" aria-hidden="true"><use href="../../assets/icons.svg#sun"/></svg>
+    </button>
+  </header>
+  <main>
+    <header class="intro">
+      <p class="journal">Computer-Aided Civil and Infrastructure Engineering <span>·</span> 2026</p>
+      <h1>LiteCrackNAS</h1>
+      <p class="title">A lightweight neural architecture search framework with a diversity-aware strategy for pavement crack segmentation</p>
+      <p class="byline"><span>Meihua Wang</span>, <span>Shengzhen Li</span>, <a href="../../">Junjie Yao</a>, <span>Guijie Zhu</span>, <span>Jiafan Zhuang</span>, <span>Zhun Fan</span>, <span>Wensheng Zhang</span></p>
+      <div class="resources">
+        <a class="button" href="https://doi.org/10.1016/j.cacaie.2026.100265" target="_blank" rel="noopener">Open access paper <svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#arrow-up-right"/></svg></a>
+        <a href="#citation"><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#quote"/></svg>BibTeX</a>
+      </div>
+    </header>
+    <figure class="demo">
+      <div class="player">
+        <video controls playsinline preload="none" width="1280" height="720" poster="poster.webp" src="search-en.mp4" aria-label="LiteCrackNAS architecture search, silent animation with English text" aria-describedby="note method"></video>
+        <button class="watch" hidden><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#play"/></svg>Watch the search <span>1:20</span></button>
+      </div>
+      <div class="toolbar" hidden>
+        <div class="chapters" role="group" aria-label="Jump to video chapter">
+          <button data-start="0"><span>0:00</span>Build</button>
+          <button data-start="19"><span>0:19</span>Compare</button>
+          <button data-start="40"><span>0:40</span>Populate</button>
+          <button data-start="52"><span>0:52</span>Train</button>
+          <button data-start="62"><span>1:02</span>Select</button>
+          <button data-start="70"><span>1:10</span>Results</button>
+        </div>
+        <div class="languages" role="group" aria-label="Video language">
+          <button data-lang="en" aria-pressed="true" aria-label="EN — English">EN</button>
+          <button data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+        </div>
+      </div>
+      <figcaption id="note">The 100 candidates, training progress and winning model ID illustrate the search rather than replaying an experiment. The final ten seconds show results reported in the paper.</figcaption>
+      <noscript><a href="search-zh.mp4" lang="zh-Hans">中文版视频</a></noscript>
+    </figure>
+    <section aria-labelledby="overview">
+      <h2 id="overview">Which networks are worth training?</h2>
+      <p>Two networks can look different on paper yet perform almost the same computation. LiteCrackNAS checks for these near duplicates before spending time training them.</p>
+      <p id="method">The generator builds a U-shaped network by choosing operations and connections within each module. The selector compares it with the networks already in the population, looking at path lengths, computational cost and operation sequences. If it is too similar to any one of them, the generator tries again.</p>
+      <figure class="workflow">
+        <a href="../../assets/figures/litecracknas-2026-framework.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../assets/figures/litecracknas-2026-framework.webp" alt="Candidate generation, three diversity checks and the loop that replaces similar networks before training. Open the full diagram."></a>
+        <figcaption>Diversity determines which candidates enter the population. Segmentation performance determines which trained network wins.</figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="results">
+      <h2 id="results">LiteCrackNet on the Jetson Orin NX</h2>
+      <p>The selected network has 0.58 million parameters. With TensorRT FP16, it processed 127 frames per second at 480 × 320 resolution on an NVIDIA Jetson Orin NX.</p>
+      <p>The paper reports F1 scores of 92.81% on CFD, 96.92% on CrackTree206, 94.92% on DeepCrack537 and 85.37% on Crack500.</p>
+    </section>
+    <section id="citation" aria-labelledby="cite-heading">
+      <div class="heading"><h2 id="cite-heading">Citation</h2>
+        <button id="copy" hidden><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+      </div>
+      <pre hidden></pre>
+      <a class="doi" href="https://doi.org/10.1016/j.cacaie.2026.100265">doi:10.1016/j.cacaie.2026.100265</a>
+    </section>
+  </main>
+  <footer><a href="../../#publications"><svg class="icon" aria-hidden="true"><use href="../../assets/icons.svg#arrow-left"/></svg> All publications</a><a href="../../">Junjie Yao</a></footer>
+  <script src="../../content.js?v=lite1"></script>
+  <script src="../../publication.js?v=dpso1"></script>
+  <script src="../project.js?v=lite1"></script>
+</body>
+</html>
